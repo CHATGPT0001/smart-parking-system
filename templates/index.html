@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧停車場系統</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="logo-icon">P</div>
+            <div>
+                <h1>智慧停車場</h1>
+                <p>Smart Parking Detection System</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="live-badge">
+                <span class="pulse-dot"></span>
+                LIVE
+            </div>
+        </div>
+    </header>
+
+    <!-- 總覽卡片 -->
+    <section class="overview-row">
+        <div class="overview-card accent">
+            <div class="ov-label">剩餘車位</div>
+            <div class="ov-value" id="available">--</div>
+            <div class="ov-sub">/ 2 總車位</div>
+        </div>
+        <div class="overview-card">
+            <div class="ov-label">最後更新</div>
+            <div class="ov-value small" id="last-update">--</div>
+            <div class="ov-sub">每秒自動刷新</div>
+        </div>
+    </section>
+
+    <!-- 車位卡片 -->
+    <section class="slots-row">
+
+        <!-- 車位 A -->
+        <div class="slot-card" id="slot-A">
+            <div class="slot-header">
+                <div class="slot-label">車位 A</div>
+                <div class="slot-leds">
+                    <div class="led green" id="led-a-green"></div>
+                    <div class="led red"   id="led-a-red"></div>
+                </div>
+            </div>
+            <div class="slot-status-text" id="status-a">讀取中...</div>
+            <div class="slot-distance">
+                <span class="dist-icon">◎</span>
+                <span id="dist-a">-- cm</span>
+            </div>
+            <div class="slot-time" id="time-a">--</div>
+        </div>
+
+        <!-- 車位 B -->
+        <div class="slot-card" id="slot-B">
+            <div class="slot-header">
+                <div class="slot-label">車位 B</div>
+                <div class="slot-leds">
+                    <div class="led green" id="led-b-green"></div>
+                    <div class="led red"   id="led-b-red"></div>
+                </div>
+            </div>
+            <div class="slot-status-text" id="status-b">讀取中...</div>
+            <div class="slot-distance">
+                <span class="dist-icon">◎</span>
+                <span id="dist-b">-- cm</span>
+            </div>
+            <div class="slot-time" id="time-b">--</div>
+        </div>
+
+    </section>
+
+    <!-- 占用率趨勢圖 -->
+    <section class="chart-section">
+        <div class="section-title">過去 24 小時占用率趨勢</div>
+        <div class="chart-wrap">
+            <canvas id="occupancyChart"></canvas>
+        </div>
+    </section>
+
+    <!-- 歷史紀錄 -->
+    <section class="log-section">
+        <div class="section-title">最近紀錄</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>車位</th>
+                        <th>狀態</th>
+                        <th>距離</th>
+                        <th>時間</th>
+                    </tr>
+                </thead>
+                <tbody id="log-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

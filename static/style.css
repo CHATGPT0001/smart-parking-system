@@ -1,0 +1,362 @@
+/* ==============================
+   CSS Variables
+   ============================== */
+:root {
+    --bg:        #0d0f14;
+    --surface:   #161a22;
+    --surface2:  #1e2430;
+    --border:    rgba(255,255,255,0.07);
+    --text:      #e8eaf0;
+    --muted:     #6b7280;
+    --accent:    #f97316;
+    --green:     #22c55e;
+    --red:       #ef4444;
+    --blue:      #3b82f6;
+    --radius:    16px;
+}
+
+/* ==============================
+   Reset & Base
+   ============================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 背景格線 */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+
+/* ==============================
+   Header
+   ============================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--accent);
+    color: #fff;
+    font-family: "Syne", sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+header h1 {
+    font-family: "Syne", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--green);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ==============================
+   Overview Row
+   ============================== */
+.overview-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    transition: transform 0.2s;
+}
+
+.overview-card.accent {
+    border-color: rgba(249,115,22,0.35);
+    background: rgba(249,115,22,0.07);
+}
+
+.overview-card:hover { transform: translateY(-2px); }
+
+.ov-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.ov-value {
+    font-family: "Syne", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.ov-value.small {
+    font-size: 20px;
+    color: var(--text);
+}
+
+.ov-sub {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.gate-status { color: var(--text); font-size: 28px; }
+.gate-open   { color: var(--green) !important; }
+.gate-closed { color: var(--red)   !important; }
+
+/* ==============================
+   Slot Cards
+   ============================== */
+.slots-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.slot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.slot-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--muted);
+    transition: background 0.4s;
+}
+
+.slot-card.empty::before   { background: var(--green); }
+.slot-card.occupied::before { background: var(--red); }
+
+.slot-card.empty   { border-color: rgba(34,197,94,0.25); }
+.slot-card.occupied { border-color: rgba(239,68,68,0.25); }
+
+.slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.slot-label {
+    font-family: "Syne", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* LED 視覺模擬 */
+.slot-leds {
+    display: flex;
+    gap: 8px;
+}
+
+.led {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    opacity: 0.2;
+    transition: opacity 0.3s, box-shadow 0.3s;
+}
+
+.led.green { background: var(--green); }
+.led.red   { background: var(--red); }
+
+.led.on.green {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--green), 0 0 20px rgba(34,197,94,0.4);
+}
+
+.led.on.red {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--red), 0 0 20px rgba(239,68,68,0.4);
+}
+
+.slot-status-text {
+    font-family: "Syne", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--muted);
+    transition: color 0.4s;
+}
+
+.slot-card.empty   .slot-status-text { color: var(--green); }
+.slot-card.occupied .slot-status-text { color: var(--red); }
+
+.slot-distance {
+    font-size: 15px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.dist-icon { font-size: 12px; }
+
+.slot-time {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+/* ==============================
+   Chart
+   ============================== */
+.chart-section,
+.log-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: "Syne", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.chart-wrap {
+    height: 220px;
+}
+
+/* ==============================
+   Table
+   ============================== */
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface2); }
+
+.tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.occupied-tag {
+    background: rgba(239,68,68,0.15);
+    color: var(--red);
+}
+
+.empty-tag {
+    background: rgba(34,197,94,0.15);
+    color: var(--green);
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+@media (max-width: 600px) {
+    .overview-row { grid-template-columns: 1fr; }
+    .slots-row    { grid-template-columns: 1fr; }
+    header        { flex-direction: column; gap: 14px; align-items: flex-start; }
+}
